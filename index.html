@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taste of Homes | Homemade with Love</title>
+    <!-- Professional Unique Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="header" id="header">
+        <nav class="navbar">
+            <a href="#" data-page="home" class="nav-brand">Taste of <span>Homes</span></a>
+            <button class="hamburger" id="hamburger"><i class="fas fa-bars"></i></button>
+            <div class="nav-menu" id="navMenu">
+                <ul class="nav-list">
+                    <li><a href="#" data-page="home" class="active">Home</a></li>
+                    <li><a href="#" data-page="products">Products</a></li>
+                    <li><a href="#" data-page="categories">Categories</a></li>
+                    <li><a href="#" data-page="about">About Us</a></li>
+                    <li><a href="#" data-page="contact">Contact</a></li>
+                </ul>
+                <a href="#" data-page="cart" class="cart-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                    <span class="cart-badge" id="cartBadge">0</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Product Modal -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-emoji" id="modalEmoji"></div>
+            <h2 class="modal-title" id="modalTitle"></h2>
+            <p class="modal-desc" id="modalDesc"></p>
+            <div class="modal-price" id="modalPrice"></div>
+            <button class="btn btn-brown" id="modalAddBtn"><i class="fas fa-shopping-bag"></i> Add to Cart</button>
+        </div>
+    </div>
+
+    <main>
+        <!-- HOME PAGE -->
+        <div id="home-page" class="page active">
+            <section class="hero-carousel" id="heroCarousel">
+                <div class="carousel-slide active">
+                    <div class="slide-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1488477181946-6428a0291777?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="slide-overlay"></div>
+                    <div class="slide-content">
+                        <div class="slide-subtitle">Welcome to Taste of Homes</div>
+                        <h1 class="slide-title">Homemade with Love & Tradition</h1>
+                        <p class="slide-desc">Experience the authentic taste of Pakistan with our premium handcrafted
+                            desserts and traditional sweets.</p>
+                        <a href="#" data-page="products" class="btn btn-accent">Order Now <i
+                                class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="slide-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1551024601-bec78aea704b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="slide-overlay"></div>
+                    <div class="slide-content">
+                        <div class="slide-subtitle">Freshly Baked</div>
+                        <h1 class="slide-title">Fudgy Brownies & Pastries</h1>
+                        <p class="slide-desc">Baked fresh every morning using pure butter and premium chocolate. Taste
+                            the difference.</p>
+                        <a href="#" data-page="categories" class="btn btn-outline">Explore Menu <i
+                                class="fas fa-utensils"></i></a>
+                    </div>
+                </div>
+                <div class="carousel-slide">
+                    <div class="slide-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1567337710282-00832b415979?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80')">
+                    </div>
+                    <div class="slide-overlay"></div>
+                    <div class="slide-content">
+                        <div class="slide-subtitle">Traditional Mithai</div>
+                        <h1 class="slide-title">Sweets for Every Occasion</h1>
+                        <p class="slide-desc">From Gulab Jamun to Barfi, celebrate your moments with pure ghee
+                            traditional sweets.</p>
+                        <a href="#" data-page="contact" class="btn btn-accent">Custom Orders <i
+                                class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+                <div class="carousel-dots" id="carouselDots"></div>
+            </section>
+
+            <section class="container" style="padding: 5rem 1.5rem;">
+                <div class="features-grid" id="featuresGrid"></div>
+            </section>
+
+            <section style="background: var(--bg-brown); padding: 5rem 0;">
+                <div class="container">
+                    <div class="section-header reveal">
+                        <span class="section-tag">Best Sellers</span>
+                        <h2 class="section-title">Featured Desserts</h2>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="products-grid" id="featuredGrid"></div>
+                </div>
+            </section>
+
+            <section class="container" style="padding: 5rem 1.5rem;">
+                <div class="section-header reveal">
+                    <span class="section-tag">Testimonials</span>
+                    <h2 class="section-title">Sweet Words From Customers</h2>
+                    <div class="section-divider"></div>
+                </div>
+                <div class="reviews-container" id="reviewsContainer"></div>
+            </section>
+        </div>
+
+        <!-- PRODUCTS PAGE -->
+        <div id="products-page" class="page">
+            <div style="margin-top: 70px; padding: 3rem 0;">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-tag">Our Collection</span>
+                        <h2 class="section-title">All Desserts & Sweets</h2>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div
+                        style="display: flex; gap: 1rem; margin-bottom: 2rem; flex-wrap: wrap; justify-content: center;">
+                        <input type="text" id="searchInput" placeholder="Search desserts..."
+                            style="padding: 0.8rem 1.5rem; border-radius: 30px; border: 2px solid var(--bg-brown); font-family: 'Outfit'; width: 300px; background: #fff;">
+                        <select id="categoryFilter"
+                            style="padding: 0.8rem 1.5rem; border-radius: 30px; border: 2px solid var(--bg-brown); font-family: 'Outfit'; background: #fff;">
+                            <option value="all">All Categories</option>
+                            <option value="Brownie">Brownies</option>
+                            <option value="Pastry">Pastries</option>
+                            <option value="Sundae">Sundaes</option>
+                            <option value="Dessert Cup">Dessert Cups</option>
+                            <option value="Traditional">Traditional Sweets</option>
+                        </select>
+                    </div>
+                    <div class="products-grid" id="allProductsGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CATEGORIES PAGE -->
+        <div id="categories-page" class="page">
+            <div style="margin-top: 70px; padding: 3rem 0;">
+                <div class="container">
+                    <div class="section-header">
+                        <span class="section-tag">Browse</span>
+                        <h2 class="section-title">Shop by Category</h2>
+                        <div class="section-divider"></div>
+                    </div>
+                    <div class="categories-layout" id="categoriesGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABOUT PAGE -->
+        <div id="about-page" class="page">
+            <div class="about-hero">
+                <div class="container">
+                    <span class="section-tag" style="color: var(--accent);">Our Story</span>
+                    <h1 style="font-size: 3.5rem; margin: 0.5rem 0;">Baking Memories Since 2015</h1>
+                    <p style="max-width: 600px; font-size: 1.1rem; line-height: 1.6; opacity: 0.9;">What started in a
+                        small Karachi kitchen has grown into a beloved home-based brand, dedicated to spreading
+                        sweetness and joy.</p>
+                </div>
+            </div>
+            <div class="container about-content">
+                <div class="about-img reveal">
+                    <span>👩‍🍳</span>
+                </div>
+                <div class="reveal reveal-delay-1">
+                    <h2 style="color: var(--secondary); font-size: 2.5rem; margin-bottom: 1rem;">The Heart Behind the
+                        Brand</h2>
+                    <p style="color: var(--text-light); line-height: 1.8; margin-bottom: 1rem;">Taste of Homes is run by
+                        Ayesha Khan, a passionate homemaker who believes every dessert should be made with love, care,
+                        and the finest ingredients.</p>
+                    <p style="color: var(--text-light); line-height: 1.8;">Our promise is simple: No preservatives, only
+                        pure ghee, real butter, and authentic homemade recipes passed down through generations.</p>
+                    <div style="display: flex; gap: 2rem; margin-top: 2rem;">
+                        <div>
+                            <h3 style="color: var(--primary); font-size: 2rem;">12+</h3>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Years Experience</p>
+                        </div>
+                        <div>
+                            <h3 style="color: var(--primary); font-size: 2rem;">8k+</h3>
+                            <p style="color: var(--text-light); font-size: 0.9rem;">Happy Families</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="container" style="padding: 4rem 1.5rem;">
+                <div class="section-header">
+                    <h2 class="section-title">Our Journey</h2>
+                </div>
+                <div class="timeline" id="timelineContainer"></div>
+            </div>
+        </div>
+
+        <!-- CART PAGE -->
+        <div id="cart-page" class="page">
+            <div class="cart-page container" style="padding: 5rem 1.5rem;">
+                <div class="section-header" style="text-align: left;">
+                    <span class="section-tag">Your Bag</span>
+                    <h2 class="section-title">Sweet Cart</h2>
+                </div>
+                <div class="cart-layout">
+                    <div id="cartItemsContainer"></div>
+                    <div class="cart-summary" id="cartSummary">
+                        <h3 style="font-size: 1.5rem; margin-bottom: 1.5rem; color: var(--secondary);">Order Summary
+                        </h3>
+                        <div class="summary-row"><span>Subtotal</span><span id="subTotal">Rs. 0</span></div>
+                        <div class="summary-row"><span>Delivery</span><span>Free</span></div>
+                        <div class="summary-total"><span>Total</span><span id="grandTotal">Rs. 0</span></div>
+                        <button class="btn btn-brown" style="width: 100%; justify-content: center;"
+                            id="checkoutBtn">Proceed to Checkout <i class="fas fa-arrow-right"></i></button>
+                        <a href="#" data-page="products"
+                            style="display: block; text-align: center; margin-top: 1rem; color: var(--secondary); font-size: 0.9rem; text-decoration: none;">Continue
+                            Shopping</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONTACT PAGE -->
+        <div id="contact-page" class="page">
+            <div class="contact-page container" style="padding: 5rem 1.5rem;">
+                <div class="contact-grid">
+                    <div class="contact-info">
+                        <div>
+                            <h2>Get in Touch</h2>
+                            <p>Have a custom order or inquiry? We'd love to hear from you. Reach out and let's make
+                                something sweet together!</p>
+                            <div class="info-item">
+                                <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <div><strong>Visit Us</strong><br>Karachi, Pakistan</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon"><i class="fas fa-phone"></i></div>
+                                <div><strong>Call Us</strong><br>+92 300 1234567</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon"><i class="fas fa-envelope"></i></div>
+                                <div><strong>Email Us</strong><br>hello@tasteofhomes.com</div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon"><i class="fab fa-whatsapp"></i></div>
+                                <div><strong>WhatsApp</strong><br>+92 321 7654321</div>
+                            </div>
+                        </div>
+                        <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.2);">
+                            <p style="font-size: 0.9rem; opacity: 0.7;">Mon - Sat: 10:00 AM - 8:00 PM</p>
+                        </div>
+                    </div>
+                    <div class="contact-form">
+                        <h3 style="color: var(--secondary); font-size: 1.8rem; margin-bottom: 1.5rem;">Send us a Message
+                        </h3>
+                        <form id="contactForm">
+                            <div class="form-group"><label>Full Name</label><input type="text" class="form-input"
+                                    required></div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                                <div class="form-group"><label>Email</label><input type="email" class="form-input"
+                                        required></div>
+                                <div class="form-group"><label>Phone</label><input type="tel" class="form-input"></div>
+                            </div>
+                            <div class="form-group"><label>Message</label><textarea class="form-input" rows="4"
+                                    required></textarea></div>
+                            <button type="submit" class="btn btn-brown"
+                                style="width: 100%; justify-content: center;">Send Message <i
+                                    class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>Taste of Homes</h3>
+                    <p>Bringing the warmth and sweetness of homemade traditions to your doorstep since 2015.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="products">Products</a></li>
+                        <li><a href="#" data-page="categories">Categories</a></li>
+                        <li><a href="#" data-page="about">About Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Categories</h3>
+                    <ul>
+                        <li>Brownies</li>
+                        <li>Pastries</li>
+                        <li>Sundaes</li>
+                        <li>Traditional Sweets</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Connect</h3>
+                    <ul>
+                        <li><i class="fab fa-instagram"></i> @tasteofhomes</li>
+                        <li><i class="fab fa-facebook"></i> TasteOfHomesPK</li>
+                        <li><i class="fab fa-whatsapp"></i> +92 321 7654321</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2025 Taste of Homes. All rights reserved. Homemade with Love 💚</div>
+        </div>
+    </footer>
+
+    <button class="back-top" id="backToTop"><i class="fas fa-arrow-up"></i></button>
+    <div class="toast" id="toast"></div>
+
+    <script src="index.js"></script>
+
+</body>
+
+</html>
